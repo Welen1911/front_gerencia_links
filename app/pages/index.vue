@@ -1,11 +1,20 @@
 <script setup lang="ts">
-const { products, fetchProducts } = useProducts()
+import { onMounted } from 'vue'
+import { useProducts } from '~/composables/useProducts'
 
-await fetchProducts()
+const { products, loading, fetchProducts } = useProducts()
+
+onMounted(() => {
+  fetchProducts()
+})
 </script>
 
 <template>
-  <section class="container">
-    <ProductList :products="products" />
-  </section>
+  <div>
+    <p v-if="loading">Carregando...</p>
+
+    <div v-else>
+      <ProductCard v-for="product in products" :key="product.id" :product="product" />
+    </div>
+  </div>
 </template>

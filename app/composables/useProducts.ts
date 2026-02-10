@@ -1,3 +1,6 @@
+// composables/useProducts.ts
+import { apiFetch } from '~/services/api'
+
 type Product = {
   id: number
   name: string
@@ -6,11 +9,16 @@ type Product = {
 
 export function useProducts() {
   const products = useState<Product[]>('products', () => [])
-  const loading = useState('products-loading', () => false)
+  const loading = useState<boolean>('products-loading', () => false)
 
   async function fetchProducts() {
     loading.value = true
-    products.value = await apiFetch<Product[]>('/products')
+
+    const result = await apiFetch<Product[]>('products')
+    products.value = result
+
+    console.log('[useProducts] fetched', products.value)
+
     loading.value = false
   }
 
