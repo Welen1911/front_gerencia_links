@@ -3,11 +3,15 @@ defineProps<{ url: string }>()
 </script>
 
 <template>
-  <a
-    :href="url"
+  <UButton
+    :to="url"
     target="_blank"
-    class="btn btn-primary"
+    color="primary"
+    size="lg"
+    block
+    icon="i-lucide-shopping-cart"
+    class="font-semibold shadow-lg shadow-primary-500/20 hover:shadow-primary-500/40 transition-shadow duration-300"
   >
     Comprar agora
-  </a>
+  </UButton>
 </template>
