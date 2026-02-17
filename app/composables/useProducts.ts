@@ -5,6 +5,7 @@ type Product = {
   id: number
   name: string
   checkout_url: string
+  image_url: string
 }
 
 export function useProducts() {
