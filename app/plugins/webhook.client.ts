@@ -1,15 +1,6 @@
-// plugins/webhook.client.ts
-import { useProducts } from '~/composables/useProducts'
+import { useProductSSE } from '~/composables/useProductSSE'
 
-// plugins/webhook.client.ts
 export default defineNuxtPlugin(() => {
-  const { fetchProducts } = useProducts()
-
-  const handler = async () => {
-    console.log('[Webhook] Event received')
-    await fetchProducts()
-  }
-
-  window.addEventListener('product-updated', handler)
+  const { connect } = useProductSSE()
+  connect()
 })
-

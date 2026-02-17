@@ -14,12 +14,16 @@ export function useProducts() {
   async function fetchProducts() {
     loading.value = true
 
-    const result = await apiFetch<Product[]>('products')
-    products.value = result
-
-    console.log('[useProducts] fetched', products.value)
-
-    loading.value = false
+    try {
+      const result = await apiFetch<Product[]>('products')
+      products.value = result
+      console.log('[useProducts] fetched', result.length, 'products')
+    } catch (err) {
+      console.error('[useProducts] fetch failed:', err)
+      throw err
+    } finally {
+      loading.value = false
+    }
   }
 
   return {
